@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,900&family=DM+Mono:wght@300;400&display=swap');
+
+/* ─────────────────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────────────────── */
+:root {
+  --c-beige:       #E6D5C3;
+  --c-off-white:   #F7F5F2;
+  --c-olive:       #6B7C4A;
+  --c-terracotta:  #C65D3A;
+  --c-brown:       #5A3E2B;
+  --c-sage-light:  #DFE0C8;
+  --c-white-soft:  #F6F6F2;
+  --c-olive-brown: #7C7059;
+  --c-olive-vivid: #9EA644;
+  --c-dark-green:  #4F5130;
+
+  --f-heading: 'Cormorant Garamond', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+  --f-label:   'DM Mono', monospace;
+
+  --gutter:    clamp(1.25rem, 5vw, 3rem);
+  --container: 1340px;
+  --header-h:  72px;
+
+  --ease-p:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --border-subtle: 1px solid rgba(90, 62, 43, 0.12);
+  --border-light:  1px solid rgba(90, 62, 43, 0.22);
+}
+
+/* ─────────────────────────────────────────────────────
+   RESET
+───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; }
+body  { font-family: var(--f-body); font-weight: 300; background: var(--c-off-white); color: var(--c-brown); line-height: 1.65; overflow-x: hidden; }
+img   { display: block; max-width: 100%; height: auto; }
+a     { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font: inherit; }
+
+/* ─────────────────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container-sm {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-pad   { padding-block: clamp(5rem,  10vw, 9rem);  }
+.section-pad-lg { padding-block: clamp(6rem, 12vw, 11rem); }
+.section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.55fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.section-kicker {
+  font-family: var(--f-label);
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--c-terracotta);
+  display: block;
+  margin-bottom: 1rem;
+}
+.section-lead {
+  max-width: 620px;
+  color: var(--c-olive-brown);
+}
+
+/* ─────────────────────────────────────────────────────
+   TYPOGRAPHY UTILITIES
+───────────────────────────────────────────────────── */
+.t-display {
+  font-family: var(--f-heading);
+  font-size: clamp(3rem, 7.5vw, 7rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.t-h1 {
+  font-family: var(--f-heading);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.t-h2 {
+  font-family: var(--f-heading);
+  font-size: clamp(1.7rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.t-h3 {
+  font-family: var(--f-heading);
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.t-body    { font-size: 1rem;      font-weight: 300; line-height: 1.75; }
+.t-body-sm { font-size: 0.875rem;  font-weight: 300; line-height: 1.65; }
+.t-label {
+  font-family: var(--f-label);
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Section label with leading dash */
+.section-label {
+  font-family: var(--f-label);
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--c-olive-brown);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--f-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: all 0.35s var(--ease-p);
+  cursor: pointer;
+}
+.btn-text {
+  color: var(--c-terracotta);
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+.btn-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 1px;
+  background: var(--c-terracotta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-p);
+}
+.btn-text:hover::after { transform: scaleX(1); }
+
+.btn-outline {
+  color: var(--c-brown);
+  padding: 0.65rem 1.75rem;
+  border: 1px solid rgba(90, 62, 43, 0.4);
+  letter-spacing: 0.06em;
+}
+.btn-outline:hover {
+  background: var(--c-brown);
+  color: var(--c-off-white);
+  border-color: var(--c-brown);
+}
+.btn-solid {
+  color: var(--c-off-white);
+  background: var(--c-brown);
+  padding: 0.8rem 1.55rem;
+  border: 1px solid var(--c-brown);
+}
+.btn-solid:hover {
+  background: var(--c-terracotta);
+  border-color: var(--c-terracotta);
+  transform: translateY(-2px);
+}
+.btn-outline-terra {
+  color: var(--c-terracotta);
+  padding: 0.65rem 1.75rem;
+  border: 1px solid rgba(198, 93, 58, 0.45);
+}
+.btn-outline-terra:hover {
+  background: var(--c-terracotta);
+  color: var(--c-off-white);
+}
+.btn-download {
+  color: var(--c-dark-green);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid rgba(79, 81, 48, 0.35);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+.btn-download:hover {
+  background: var(--c-dark-green);
+  color: var(--c-white-soft);
+}
+
+/* ─────────────────────────────────────────────────────
+   IMAGES
+───────────────────────────────────────────────────── */
+.img-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-wrap  { overflow: hidden; }
+.img-wrap img { transition: transform 0.7s var(--ease-p); }
+.img-wrap:hover img { transform: scale(1.04); }
+
+.aspect-4-3   { aspect-ratio: 4 / 3; }
+.aspect-3-4   { aspect-ratio: 3 / 4; }
+.aspect-16-9  { aspect-ratio: 16 / 9; }
+.aspect-photo { aspect-ratio: 5 / 6; }
+.aspect-square { aspect-ratio: 1 / 1; }
+
+/* ─────────────────────────────────────────────────────
+   FADE IN ANIMATION
+───────────────────────────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease-p), transform 0.75s var(--ease-p);
+}
+.fade-up.is-visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ─────────────────────────────────────────────────────
+   TAGS / BADGES
+───────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-family: var(--f-label);
+  font-size: 0.62rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(90, 62, 43, 0.25);
+  color: var(--c-olive-brown);
+}
+.tag-terra {
+  color: var(--c-terracotta);
+  border-color: rgba(198, 93, 58, 0.35);
+}
+.tag-olive {
+  color: var(--c-dark-green);
+  border-color: rgba(79, 81, 48, 0.35);
+}
+
+/* ─────────────────────────────────────────────────────
+   DIVIDERS
+───────────────────────────────────────────────────── */
+.divider { width: 100%; height: 1px; background: var(--border-subtle); }
+.divider-sm { width: 3rem; height: 1px; background: var(--c-olive-brown); }
+
+/* ─────────────────────────────────────────────────────
+   SCROLL BAR
+───────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────
+   SCROLL BAR (refinado)
+───────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--c-off-white); }
+::-webkit-scrollbar-thumb { background: var(--c-beige); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-olive-brown); }
+
+/* ─────────────────────────────────────────────────────
+   SELECTION
+───────────────────────────────────────────────────── */
+::selection { background: var(--c-beige); color: var(--c-brown); }
+
+/* ─────────────────────────────────────────────────────
+   PAGE TRANSITIONS
+───────────────────────────────────────────────────── */
+.page-enter-active,
+.page-leave-active { transition: opacity 0.4s var(--ease-p); }
+.page-enter-from,
+.page-leave-to     { opacity: 0; }
+
+@media (max-width: 800px) {
+  .section-intro { grid-template-columns: 1fr; align-items: start; }
+}
